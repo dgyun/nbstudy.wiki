@@ -82,3 +82,8 @@ a = ro as number[];</code></pre>
 readonly와 const 선언은 값에 읽기 전용 참조를 생성하지만 재할당이 되지 않는 공통점이 있지만,<br>
 readonly는 프로퍼티 선언시, const는 변수를 선언할때 사용합니다.
 ## 5. 프로퍼티 접근 체크
+    interface SquareConfig {
+        color?: string;
+        width?: number;
+        [propName: string]: any;
+    }
