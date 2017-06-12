@@ -177,3 +177,12 @@ myArray[2] = "Mallory"; // error!
 ```
 ## 8. Class type
 ### interface 구현
+```typescript
+interface ClockInterface {
+    currentTime: Date;
+}
+class Clock implements ClockInterface {
+    currentTime: Date;
+    constructor(h: number, m: number) { }
+}
+```
