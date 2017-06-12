@@ -11,7 +11,7 @@ TypeScript의 핵심 원리 중 하나는 type-checking이 값의 형태(shape)�
 
     let myObj = {size: 10, label: "Size 10 Object"};
     printLabel(myObj);  
-    ```interface LabelledValue {
+<pre>interface LabelledValue {
         label: string;
     }
 
@@ -20,7 +20,7 @@ TypeScript의 핵심 원리 중 하나는 type-checking이 값의 형태(shape)�
     }
 
     let myObj = {size: 10, label: "Size 10 Object"};
-    printLabel(myObj);```
+    printLabel(myObj);</pre>
 ## 3. Optional Properties(선택적 프로퍼티)
 인터페이스의 모든 프로퍼티는 필수일 필요는 없습니다.
 <pre>interface SquareConfig {
