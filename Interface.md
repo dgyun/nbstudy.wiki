@@ -111,7 +111,7 @@ interface SquareConfig {
 }
 ```
 ## 6. 함수 타입
-```javascript
+```typescript
 interface SearchFunc {
     (source: string, subString: string): boolean;
 }
