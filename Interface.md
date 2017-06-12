@@ -161,3 +161,19 @@ interface NotOkay {
     [x: string]: Dog;
 }
 ```
+``` typescript
+interface NumberDictionary {
+    [index: string]: number;
+    length: number;    // ok, length is a number
+    name: string;      // error, 'name'의 타입은 인덱서의 하위 타입이 아닙니다.
+}
+```
+```typescript
+interface ReadonlyStringArray {
+    readonly [index: number]: string;
+}
+let myArray: ReadonlyStringArray = ["Alice", "Bob"];
+myArray[2] = "Mallory"; // error!
+```
+## 8. Class type
+# interface 구현
