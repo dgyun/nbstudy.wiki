@@ -71,7 +71,7 @@ let p1: Point = { x: 10, y: 20 };
 p1.x = 5; // error!</pre>
 TypeScript에는 `Array<T>`와 동일하지만 모든 수정가능한 메서드가 제거 된 `ReadonlyArray<T>` 타입이 있으므로 배열 생성 후 배열을 변경하지 않도록 할 수 있습니다.
 <pre><code>let a: number[] = [1, 2, 3, 4];
-let ro: ReadonlyArray<number> = a;
+let ro: ReadonlyArray~~~<number>~~~ = a;
 ro[0] = 12; // error!
 ro.push(5); // error!
 ro.length = 100; // error!
