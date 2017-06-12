@@ -70,14 +70,14 @@ let mySquare = createSquare({color: "black"});</pre>
 let p1: Point = { x: 10, y: 20 };
 p1.x = 5; // error!</pre>
 TypeScript에는 `Array<T>`와 동일하지만 모든 수정가능한 메서드가 제거 된 `ReadonlyArray<T>` 타입이 있으므로 배열 생성 후 배열을 변경하지 않도록 할 수 있습니다.
-<pre><code>let a: number[] = [1, 2, 3, 4];
+<pre>let a: number[] = [1, 2, 3, 4];
 let ro: ReadonlyArray`<number>` = a;
 ro[0] = 12; // error!
 ro.push(5); // error!
 ro.length = 100; // error!
 a = ro; // error!
 
-a = ro as number[];</code></pre>
+a = ro as number[];</pre>
 **readonly vs const**<br>
 readonly와 const 선언은 값에 읽기 전용 참조를 생성하지만 재할당이 되지 않는 공통점이 있지만,<br>
 readonly는 프로퍼티 선언시, const는 변수를 선언할때 사용합니다.
