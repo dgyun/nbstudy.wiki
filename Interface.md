@@ -104,3 +104,4 @@ interface SquareConfig {
     [propName: string]: any;
 }
 ```
+## 6. 함수 타입
