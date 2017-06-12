@@ -87,12 +87,16 @@ a = ro as number[];
 readonly와 const 선언은 값에 읽기 전용 참조를 생성하지만 재할당이 되지 않는 공통점이 있지만,<br>
 readonly는 프로퍼티 선언시, const는 변수를 선언할때 사용합니다.
 ## 5. 프로퍼티 접근 체크
+위의 선택적 프로퍼티의 연장
+SquareConfig에서 사용되지 않는 프로퍼티를 사용할 경우
 ```
-let my sySquare = createSquare({ colour: "red", width: 100 });
+let mySquare = createSquare({ colour: "red", width: 100 });
 ```
+type assertion을 이용하거나
 ```
 let mySquare = createSquare({ width: 100, opacity: 0.5 } as SquareConfig);
 ```
+SquareConfig를 재정의 한다
 ```
 interface SquareConfig {
     color?: string;
