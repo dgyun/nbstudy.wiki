@@ -176,4 +176,4 @@ let myArray: ReadonlyStringArray = ["Alice", "Bob"];
 myArray[2] = "Mallory"; // error!
 ```
 ## 8. Class type
-# interface 구현
+### interface 구현
