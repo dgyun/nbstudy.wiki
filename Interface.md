@@ -4,7 +4,7 @@
 TypeScript의 핵심 원리 중 하나는 type-checking이 값의 형태(shape)에 초점을 맞춘다는 것입니다. 
 
 ## 2. 첫번째 인터페이스
-```
+```javascript
 function printLabel(labelledObj: { label: string }) {
     console.log(labelledObj.label);
 }
