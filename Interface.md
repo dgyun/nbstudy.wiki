@@ -110,7 +110,7 @@ interface SquareConfig {
     [propName: string]: any;
 }
 ```
-## 6. 함수 타입
+## 6. Function type
 ```typescript
 interface SearchFunc {
     (source: string, subString: string): boolean;
@@ -135,4 +135,13 @@ mySearch = function(src, sub) {
     return result > -1;
 }
 ```
-## 7. 인덱서블 타입
+## 7. Indexable type
+```typescript
+interface StringArray {
+    [index: number]: string;
+}
+let myArray: StringArray;
+myArray = ["Bob", "Fred"];
+let myStr: string = myArray[0];
+```
+'StringArray' 인터페이스에서 `number`로 인덱스 될때 `string`값을 리턴한다는 것을 나타냅니다
