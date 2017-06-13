@@ -215,8 +215,7 @@ interface ClockConstructor {
 interface ClockInterface {
     tick();
 }
-function createClock(ctor: ClockConstructor, hour: number, minute: number)
-    : ClockInterface {
+function createClock(ctor:ClockConstructor, hour:number, minute:number): ClockInterface {
     return new ctor(hour, minute);
 }
 class DigitalClock implements ClockInterface {
