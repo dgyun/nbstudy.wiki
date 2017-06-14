@@ -236,6 +236,8 @@ class AnalogClock implements ClockInterface {
 let digital = createClock(DigitalClock, 12, 17);
 let analog = createClock(AnalogClock, 7, 32);
 ```
+##9. 인터페이스 확장
+클래스와 마찬가지로 인터페이스는 서로를 확장 할 수 있습니다. 이렇게 하면 한 인터페이스의 구성원을 다른 인터페이스로 복사 할 수 있으므로 인터페이스를 재사용 가능한 구성 요소로 분리하는 방법을 보다 유연하게 사용 할 수 있습니다.
 ```typescript
 interface Shape {
     color: string;
@@ -247,6 +249,7 @@ let square = <Square>{};
 square.color = "blue";
 square.sideLength = 10;
 ```
+인터페이스는 한개뿐만 아니라 동시에 여러개의 인터페이스를 확장할 수 있습니다.
 ```typescript
 interface Shape {
     color: string;
@@ -262,6 +265,8 @@ square.color = "blue";
 square.sideLength = 10;
 square.penWidth = 5.0;
 ```
+##10. 결합(Hybrid) 타입
+인터페이스는 실제 JavaScript에서 제공되는 풍부한 타입을 나타낼 수 있습니다. JavaScript의 역동적이고 유연한 특성으로 인해 위에 설명 된 일부 타입의 조합으로 작동하는 객체가 종종 발생할 수 있습니다.
 ```typescript
 interface Counter {
     (start: number): string;
@@ -279,6 +284,8 @@ c(10);
 c.reset();
 c.interval = 5.0;
 ```
+##11. 클래스 확장 인터페이스
+인터페이스 유형이 클래스 타입을 확장 할 때 클래스 타입을 상속하지만 _Implements_ 된 내용은 상속되지 않습니다. 마치 인터페이스가 _implements_ 를 제공하지 않고 클래스의 모든 멤버를 선언 한 것과 같습니다. 인터페이스는 기본 클래스의 private 및 protected 멤버도 상속합니다. 즉, private 또는 protected 멤버가 있는 클래스를 확장하는 인터페이스를 만들면 해당 인터페이스 유형은 해당 클래스 또는 해당 클래스의 하위 클래스에서만 _implements_ 할 수 있습니다.
 ```typescript
 class Control {
     private state: any;
@@ -299,3 +306,7 @@ class Location {
     select() { }
 }
 ```
+위의 예제에서, SelectableControl은 private state 속성을 포함하여 Control의 모든 멤버를 포함합니다. state는 private 멤버이기 때문에 Control의 자손만 SelectableControl을 구현할 수 있습니다. 왜냐하면 Control의 자손들만이 같은 선언에서 유래 된
+private state 멤버를 가질 것이기 때문입니다. 이는 private 멤버들이 호환 가능해야 한다는 요구 사항입니다.
+
+Control 클래스 안에서 SelectableControl 인스턴스를 통해 private state 멤버에 접근 할 수 있습니다. 효율적으로 SelectableControl은 select 메소드를 가진 것으로 알려진 Control과 같은 역할을 합니다. Button과 TextBox 클래스는SelectableControl의 하위 타입입니다. (왜냐하면 둘 다 Control을 상속 받았고 select 메소드를 가졌기 때문입니다), 하지만 Image 클래스와 Location 클래스는 그렇지 않습니다.
