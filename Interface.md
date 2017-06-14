@@ -116,6 +116,9 @@ interface SearchFunc {
     (source: string, subString: string): boolean;
 }
 ```
+함수 파라미터는 한번에 하나씩, 서로 대응하는 각 해당 파라미터의 위치와 타입이 _check_ 됩니다.
+타입을 전혀 지정하지 않은 경우 typeScript의 Contextual typing이 함수 `SearchFunc`타입의 파라미터에 직접 지정되므루 파라미터 타입을 유추 할 수 있습니다. 또한 함수 표현식의 리턴 아팁은 반환하는 값(여기에는 `false`밑 `true`)에 의해 암묵적으로 유추됩니다.
+그리고 함수 타입이 올바른지 확인하기 위해 파라미터의 이름이 같을 필요는 없습니다.
 ```typescript
 let mySearch: SearchFunc;
 mySearch = function(source: string, subString: string) {
