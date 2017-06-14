@@ -236,7 +236,7 @@ class AnalogClock implements ClockInterface {
 let digital = createClock(DigitalClock, 12, 17);
 let analog = createClock(AnalogClock, 7, 32);
 ```
-##9. 인터페이스 확장
+## 9. 인터페이스 확장
 클래스와 마찬가지로 인터페이스는 서로를 확장 할 수 있습니다. 이렇게 하면 한 인터페이스의 구성원을 다른 인터페이스로 복사 할 수 있으므로 인터페이스를 재사용 가능한 구성 요소로 분리하는 방법을 보다 유연하게 사용 할 수 있습니다.
 ```typescript
 interface Shape {
@@ -265,7 +265,7 @@ square.color = "blue";
 square.sideLength = 10;
 square.penWidth = 5.0;
 ```
-##10. 결합(Hybrid) 타입
+## 10. 결합(Hybrid) 타입
 인터페이스는 실제 JavaScript에서 제공되는 풍부한 타입을 나타낼 수 있습니다. JavaScript의 역동적이고 유연한 특성으로 인해 위에 설명 된 일부 타입의 조합으로 작동하는 객체가 종종 발생할 수 있습니다.
 ```typescript
 interface Counter {
@@ -306,7 +306,7 @@ class Location {
     select() { }
 }
 ```
-위의 예제에서, SelectableControl은 private state 속성을 포함하여 Control의 모든 멤버를 포함합니다. state는 private 멤버이기 때문에 Control의 자손만 SelectableControl을 구현할 수 있습니다. 왜냐하면 Control의 자손들만이 같은 선언에서 유래 된
-private state 멤버를 가질 것이기 때문입니다. 이는 private 멤버들이 호환 가능해야 한다는 요구 사항입니다.
+위의 예제에서, `SelectableControl`은 private `state` 속성을 포함하여 `Control`의 모든 멤버를 포함합니다. `state`는 private 멤버이기 때문에 `Control`의 자손만 `SelectableControl`을 구현할 수 있습니다. 왜냐하면 `Control`의 자손들만이 같은 선언에서 유래 된
+private `state` 멤버를 가질 것이기 때문입니다. 이는 private 멤버들이 호환 가능해야 한다는 요구 사항입니다.
 
-Control 클래스 안에서 SelectableControl 인스턴스를 통해 private state 멤버에 접근 할 수 있습니다. 효율적으로 SelectableControl은 select 메소드를 가진 것으로 알려진 Control과 같은 역할을 합니다. Button과 TextBox 클래스는SelectableControl의 하위 타입입니다. (왜냐하면 둘 다 Control을 상속 받았고 select 메소드를 가졌기 때문입니다), 하지만 Image 클래스와 Location 클래스는 그렇지 않습니다.
+`Control` 클래스 안에서 `SelectableControl` 인스턴스를 통해 private `state` 멤버에 접근 할 수 있습니다. 효율적으로 `SelectableControl`은 `select` 메소드를 가진 것으로 알려진 `Control`과 같은 역할을 합니다. `Button`과 `TextBox` 클래스는`SelectableControl`의 하위 타입입니다. (왜냐하면 둘 다 `Control`을 상속 받았고 `select` 메소드를 가졌기 때문입니다), 하지만 `Image` 클래스와 `Location` 클래스는 그렇지 않습니다.
