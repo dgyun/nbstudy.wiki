@@ -267,6 +267,7 @@ square.penWidth = 5.0;
 ```
 ## 10. 결합(Hybrid) 타입
 인터페이스는 실제 JavaScript에서 제공되는 풍부한 타입을 나타낼 수 있습니다. JavaScript의 역동적이고 유연한 특성으로 인해 위에 설명 된 일부 타입의 조합으로 작동하는 객체가 종종 발생할 수 있습니다.
+하이브리드 타입은 함수이기도 하면서 객체이기도 한 인터페이스다.
 ```typescript
 interface Counter {
     (start: number): string;
