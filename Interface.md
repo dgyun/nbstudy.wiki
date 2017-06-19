@@ -180,6 +180,7 @@ myArray[2] = "Mallory"; // error!
 ```
 ## 8. Class type
 ### interface 구현
+C# 및 Java와 같은 언어로 인터페이스를 사용하는 가장 일반적인 방법 중 하나는 클래스가 특정 계약을 준수하도록 명시적으로 적용하는 것입니다. TypeScript에서도 가능합니다.
 ```typescript
 interface ClockInterface {
     currentTime: Date;
@@ -189,6 +190,7 @@ class Clock implements ClockInterface {
     constructor(h: number, m: number) { }
 }
 ```
+아래 예제에서 setTime과 마찬가지로 클래스에 구현된 인터페이스의 메소드를 설명 할 수도 있습니다.
 ```typescript
 interface ClockInterface {
     currentTime: Date;
@@ -202,6 +204,10 @@ class Clock implements ClockInterface {
     constructor(h: number, m: number) { }
 }
 ```
+인터페이스는 클래스의 `public`과 `private`이 아니라 `public`만을 기술할 수 있습니다. 그렇기 때문에 클래스를 사용하여 클래스 인스턴스의 `private`에 특정 타입이 있는지 확인할 수 없습니다.
+
+### 클래스의 Static과 Instance의 차이점 ###
+클래스와 인터페이스로 작업 할 때 클래스에는 Static 측면의 타입과 Instance 측면의 타입이라는 두 가지 유형이 있음을 명심하세요. Construct signature를 사용하여 인터페이스를 만들고 이 인터페이스를 _Implements_ 하는 클래스를 만들려고 하면 오류가 발생할 수 있습니다.
 ```typescript
 interface ClockConstructor {
     new (hour: number, minute: number);
@@ -211,6 +217,9 @@ class Clock implements ClockConstructor {
     constructor(h: number, m: number) { }
 }
 ```
+이는 클래스가 인터페이스를 _Implements _할 때 클래스의 Instance 적인 면만 검사하기 때문입니다. 생성자는 Static 측면에 있으므로 이 Check에 포함되지 않습니다.
+
+대신 클래스의 Static인 측면에서 직접 작업해야 합니다. 아래 예제에서 우리는 생성자를 위한 `ClockConstructor`와 인스턴스 메서드를 위한`ClockInterface`라는 두 개의 인터페이스를 정의합니다. 편의상 우리는 전달 된 타입의 인스턴스를 생성하는 생성자 함수 `createClock`도 같이 정의합니다.
 ```typescript
 interface ClockConstructor {
     new (hour: number, minute: number): ClockInterface;
@@ -236,6 +245,7 @@ class AnalogClock implements ClockInterface {
 let digital = createClock(DigitalClock, 12, 17);
 let analog = createClock(AnalogClock, 7, 32);
 ```
+`createClock`의 첫번째 파라미터는 `ClockClonstructor` 타입이고 `createClock(AnalogClock, 7, 32)`에 `AnalogClock`이 올바른 Construct signature를 가지고 있는지를 검사합니다.
 ## 9. 인터페이스 확장
 클래스와 마찬가지로 인터페이스는 서로를 확장 할 수 있습니다. 이렇게 하면 한 인터페이스의 구성원을 다른 인터페이스로 복사 할 수 있으므로 인터페이스를 재사용 가능한 구성 요소로 분리하는 방법을 보다 유연하게 사용 할 수 있습니다.
 ```typescript
